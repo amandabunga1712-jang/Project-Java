@@ -39,6 +39,8 @@ public class BookManagerTest {
     @Test
     @DisplayName("Test menghapus buku yang tidak ada")
     void testRemoveNonExisitingBook() {
+        Book buku = new Book("Basis Data", "ErLangga", 2021);
+        bookManager.addBook(buku);
         boolean removed = bookManager.removeBook("Kriptografi");
         assertFalse(removed);
         assertEquals(0, bookManager.getBookCount());
